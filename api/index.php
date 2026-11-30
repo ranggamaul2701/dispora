@@ -17,5 +17,12 @@ foreach ($directories as $dir) {
     }
 }
 
+// Copy sqlite database to /tmp for serverless runtime
+$sqliteSource = __DIR__ . '/../database/database.sqlite';
+$sqliteTarget = '/tmp/database.sqlite';
+if (file_exists($sqliteSource) && (!file_exists($sqliteTarget) || filesize($sqliteTarget) === 0)) {
+    copy($sqliteSource, $sqliteTarget);
+}
+
 // Forward Vercel request to Laravel's public/index.php
 require __DIR__ . '/../public/index.php';

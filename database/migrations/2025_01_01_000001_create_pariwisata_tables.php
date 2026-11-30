@@ -8,12 +8,21 @@ return new class extends Migration
 {
     public function up(): void
     {
+        Schema::create('kategori_berita', function (Blueprint $table) {
+            $table->id();
+            $table->string('nama')->unique();
+            $table->string('slug')->unique();
+            $table->timestamps();
+        });
+
         Schema::create('destinasi', function (Blueprint $table) {
             $table->id();
             $table->string('nama');
             $table->string('slug')->unique();
             $table->string('kategori');
             $table->string('gambar')->nullable();
+            $table->json('foto_tambahan')->nullable();
+            $table->string('foto')->nullable();
             $table->string('icon', 20)->default('🌴');
             $table->decimal('rating', 2, 1)->default(0);
             $table->unsignedInteger('ulasan')->default(0);
@@ -32,10 +41,12 @@ return new class extends Migration
 
         Schema::create('berita', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('kategori_id')->nullable()->constrained('kategori_berita')->nullOnDelete();
             $table->string('judul');
             $table->string('slug')->unique();
             $table->string('kategori');
             $table->string('gambar')->nullable();
+            $table->string('foto')->nullable();
             $table->string('icon', 20)->default('📰');
             $table->text('ringkasan');
             $table->longText('konten');
@@ -57,6 +68,7 @@ return new class extends Migration
             $table->string('penyelenggara')->nullable();
             $table->string('kontak')->nullable();
             $table->string('gambar')->nullable();
+            $table->string('foto')->nullable();
             $table->boolean('is_published')->default(true);
             $table->timestamps();
         });
@@ -78,5 +90,6 @@ return new class extends Migration
         Schema::dropIfExists('agenda');
         Schema::dropIfExists('berita');
         Schema::dropIfExists('destinasi');
+        Schema::dropIfExists('kategori_berita');
     }
 };

@@ -12,8 +12,9 @@ class HomeController extends Controller
 {
     public function index()
     {
+        $today = now()->toDateString();
         $agenda = Agenda::published()
-            ->whereRaw('COALESCE(tanggal_selesai, tanggal_mulai) >= CURDATE()')
+            ->whereRaw('COALESCE(tanggal_selesai, tanggal_mulai) >= ?', [$today])
             ->orderBy('tanggal_mulai')
             ->take(4)->get();
 

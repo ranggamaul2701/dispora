@@ -1,5 +1,10 @@
 <?php
 
+// Force APP_DEBUG for diagnosing 500
+putenv('APP_DEBUG=true');
+$_ENV['APP_DEBUG'] = 'true';
+$_SERVER['APP_DEBUG'] = 'true';
+
 // Ensure required temporary directories exist in /tmp for Vercel Serverless environment
 $storagePath = '/tmp/storage';
 $directories = [

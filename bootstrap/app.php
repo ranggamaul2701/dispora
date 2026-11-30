@@ -16,7 +16,9 @@ $app = Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->report(function (\Throwable $e) {
+            error_log("CRITICAL_ERROR: " . $e->getMessage() . " in " . $e->getFile() . ":" . $e->getLine());
+        });
     })->create();
 
 if (env('APP_STORAGE')) {

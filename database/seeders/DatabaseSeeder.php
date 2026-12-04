@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Agenda;
 use App\Models\Berita;
 use App\Models\Destinasi;
+use App\Models\Pesan;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -57,10 +58,9 @@ class DatabaseSeeder extends Seeder
       2 => 'destinasi/45f39edd-486f-4fcb-902a-06c4f57fd653.jpg',
       3 => 'destinasi/44dd1e28-f131-48d8-ae9a-825fd952c54a.jpg',
       4 => 'destinasi/fdda5b34-3e5a-4bd9-94e8-2807249801b7.jpg',
-      5 => 'destinasi/c8df4559-e1bc-46cc-9a44-41ed3975e764.jpg',
-      6 => 'destinasi/f39fab00-b25b-4307-8fbb-1aed12075688.jpg',
-      7 => 'destinasi/10256273-439a-4f97-a55e-bbdb6fab617e.jpg',
-      8 => 'destinasi/36978c03-e5e3-499e-a32c-38b6cd98b322.jpg',
+      5 => 'destinasi/f39fab00-b25b-4307-8fbb-1aed12075688.jpg',
+      6 => 'destinasi/10256273-439a-4f97-a55e-bbdb6fab617e.jpg',
+      7 => 'destinasi/36978c03-e5e3-499e-a32c-38b6cd98b322.jpg',
     ),
     'icon' => 'bi-geo-alt',
     'rating' => 4.9,
@@ -483,13 +483,13 @@ Setelah mengalami revitalisasi, Citra Niaga kembali dikembangkan sebagai ruang p
         $berita = array (
   0 => 
   array (
-    'judul' => 'Festival Pesona Wisata Samarinda 2025 Resmi Dibuka',
-    'slug' => 'festival-pesona-wisata-2025',
+    'judul' => 'Festival Pesona Wisata Samarinda 2026 Resmi Dibuka',
+    'slug' => 'festival-pesona-wisata-2026',
     'kategori' => 'Berita',
     'gambar' => 'berita-1.jpg',
     'icon' => 'bi-newspaper',
     'ringkasan' => 'Festival tahunan yang menampilkan kekayaan budaya, kuliner, dan destinasi wisata Kota Samarinda.',
-    'konten' => '<p>Festival Pesona Wisata Samarinda 2025 resmi dibuka oleh Walikota Samarinda di kawasan Tepian Mahakam.</p>',
+    'konten' => '<p>Festival Pesona Wisata Samarinda 2026 resmi dibuka oleh Walikota Samarinda di kawasan Tepian Mahakam.</p>',
     'views' => 392,
     'is_published' => true,
     'created_at' => '2026-10-07 15:57:45',
@@ -728,8 +728,8 @@ Upaya ini sekaligus menjadi bagian dari pengembangan pariwisata berkelanjutan de
   array (
     'nama' => 'Pawai Budaya Samarinda',
     'lokasi' => 'Pusat Kota Samarinda',
-    'tanggal_mulai' => '2026-11-10',
-    'tanggal_selesai' => '2026-11-10',
+    'tanggal_mulai' => '2026-12-20',
+    'tanggal_selesai' => '2026-12-21',
     'jam_mulai' => '08:00:00',
     'kategori' => 'Budaya',
     'icon' => 'bi-calendar-event',
@@ -756,16 +756,16 @@ Upaya ini sekaligus menjadi bagian dari pengembangan pariwisata berkelanjutan de
   ),
   3 => 
   array (
-    'nama' => 'Rangga Maulana Ikhza Prabowo',
-    'lokasi' => 'fe',
-    'tanggal_mulai' => '2026-11-06',
-    'tanggal_selesai' => '2026-11-06',
-    'jam_mulai' => '00:00:08',
+    'nama' => 'Festival Kuliner Tepian Mahakam',
+    'lokasi' => 'Tepian Mahakam, Samarinda',
+    'tanggal_mulai' => '2027-01-16',
+    'tanggal_selesai' => '2027-01-18',
+    'jam_mulai' => '15:00:00',
     'kategori' => 'Kuliner',
     'icon' => 'bi-calendar-event',
-    'deskripsi' => 'fd',
-    'penyelenggara' => 'fd',
-    'kontak' => 'fd',
+    'deskripsi' => 'Festival kuliner khas Kalimantan Timur yang menghadirkan puluhan tenant UMKM, demo masak tradisional, dan hiburan musik di tepian Sungai Mahakam.',
+    'penyelenggara' => 'DISPORAPAR Kota Samarinda',
+    'kontak' => '(0541) 741-680',
     'gambar' => 'images-9-yyhytm.jpg',
     'is_published' => true,
   ),
@@ -773,5 +773,20 @@ Upaya ini sekaligus menjadi bagian dari pengembangan pariwisata berkelanjutan de
         foreach ($agenda as $a) {
             Agenda::create($a);
         }
+
+        Pesan::create([
+            'nama' => 'Budi Santoso',
+            'email' => 'budi.santoso@example.com',
+            'subjek' => 'Informasi Jadwal Kunjungan Desa Budaya Pampang',
+            'isi' => 'Selamat siang Admin Disporapar. Saya berencana berkunjung ke Desa Budaya Pampang akhir pekan ini bersama keluarga. Apakah pertunjukan tari tradisional Dayak masih rutin diadakan setiap hari Minggu pukul 14.00 WITA?',
+            'dibaca' => false,
+        ]);
+        Pesan::create([
+            'nama' => 'Siti Rahmawati',
+            'email' => 'siti.rahmawati@example.com',
+            'subjek' => 'Pendaftaran Tenant UMKM Festival Kuliner',
+            'isi' => 'Halo, saya pelaku UMKM kuliner amplang dan kue tradisional Samarinda. Bagaimana prosedur dan syarat pendaftaran tenant untuk mengikuti agenda Festival Kuliner Tepian Mahakam mendatang?',
+            'dibaca' => true,
+        ]);
     }
 }

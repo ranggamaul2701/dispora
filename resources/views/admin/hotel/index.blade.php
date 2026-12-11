@@ -26,7 +26,7 @@
                 <td style="font-size:.84rem">{{ $h->kamar ? $h->kamar . ' kamar' : '—' }}</td>
                 <td><span class="pill {{ $h->is_published ? 'green' : 'gray' }}">{{ $h->is_published ? 'Aktif' : 'Nonaktif' }}</span></td>
                 <td class="text-end" style="white-space:nowrap">
-                    <a href="{{ route('layanan.hotel') }}" target="_blank" class="btn-i bi-view" title="Lihat di website"><i class="bi bi-eye"></i></a>
+                    <a href="{{ route('hotel.index') }}" target="_blank" class="btn-i bi-view" title="Lihat di website"><i class="bi bi-eye"></i></a>
                     <a href="{{ route('admin.hotel.edit', $h) }}" class="btn-i bi-edit" title="Edit & Upload Foto"><i class="bi bi-pencil"></i></a>
                     @include('admin.partials.hapus', ['action' => route('admin.hotel.destroy', $h), 'pesan' => 'Kamu akan menghapus hotel "' . $h->nama . '". Tindakan ini tidak dapat dibatalkan.'])
                 </td>

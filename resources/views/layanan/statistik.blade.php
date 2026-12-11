@@ -83,7 +83,7 @@
                 <h5 class="fw-bold mb-0"><i class="bi bi-journal-text me-2 text-primary"></i>Direktori Kepariwisataan Kota Samarinda</h5>
                 <small class="text-muted">Data terpadu Desa Wisata, Pokdarwis, Biro Perjalanan Wisata, SPA, Ekonomi Kreatif & HKI.</small>
             </div>
-            <a href="{{ route('layanan.hotel') }}" class="btn btn-sm btn-outline-primary" style="border-radius:20px"><i class="bi bi-building me-1"></i>Lihat 25 Hotel Resmi</a>
+            <a href="{{ route('hotel.index') }}" class="btn btn-sm btn-outline-primary" style="border-radius:20px"><i class="bi bi-building me-1"></i>Lihat 25 Hotel Resmi</a>
         </div>
 
         <ul class="nav nav-pills gap-2 mb-4" id="dirTab" role="tablist">

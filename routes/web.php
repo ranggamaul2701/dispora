@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminAgendaController;
 use App\Http\Controllers\Admin\AdminBeritaController;
 use App\Http\Controllers\Admin\AdminDestinasiController;
 use App\Http\Controllers\Admin\AdminGalleryController;
+use App\Http\Controllers\Admin\AdminHotelController;
 use App\Http\Controllers\Admin\AdminPesanController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -66,6 +67,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/destinasi/{destinasi}/edit', [AdminDestinasiController::class, 'edit'])->name('destinasi.edit');
     Route::put('/destinasi/{destinasi}', [AdminDestinasiController::class, 'update'])->name('destinasi.update');
     Route::delete('/destinasi/{destinasi}', [AdminDestinasiController::class, 'destroy'])->name('destinasi.destroy');
+
+    Route::get('/hotel', [AdminHotelController::class, 'index'])->name('hotel.index');
+    Route::get('/hotel/tambah', [AdminHotelController::class, 'create'])->name('hotel.create');
+    Route::post('/hotel', [AdminHotelController::class, 'store'])->name('hotel.store');
+    Route::get('/hotel/{hotel}/edit', [AdminHotelController::class, 'edit'])->name('hotel.edit');
+    Route::put('/hotel/{hotel}', [AdminHotelController::class, 'update'])->name('hotel.update');
+    Route::delete('/hotel/{hotel}', [AdminHotelController::class, 'destroy'])->name('hotel.destroy');
 
     Route::get('/berita', [AdminBeritaController::class, 'index'])->name('berita.index');
     Route::get('/berita/tambah', [AdminBeritaController::class, 'create'])->name('berita.create');

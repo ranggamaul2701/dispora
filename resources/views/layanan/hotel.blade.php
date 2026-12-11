@@ -38,7 +38,7 @@
                      data-aos="fade-up" data-aos-delay="{{ ($i % 3) * 60 }}">
                     <div class="dest-card h-100 d-flex flex-column">
                         <div class="dest-card-thumb">
-                            <img src="{{ asset('images/' . $h['gambar']) }}" alt="{{ $h['nama'] }}" loading="lazy" onerror="this.src='{{ asset('images/hero/hero-bg-1.jpg') }}'">
+                            <img src="{{ media_url($h->gambar ?? $h['gambar'] ?? null, 'hotel') }}" alt="{{ $h['nama'] }}" loading="lazy" onerror="this.src='{{ asset('images/hero/hero-bg-1.jpg') }}'">
                             <span class="dest-badge">{{ $h['area'] }}</span>
                             <span class="rating-badge"><i class="bi bi-star-fill text-warning me-1"></i>Bintang {{ $h['bintang'] }}</span>
                         </div>
@@ -48,6 +48,11 @@
 
                             <div class="meta-line"><span><i class="bi bi-cash-coin text-success"></i> <strong>{{ $h['harga_label'] }}</strong></span></div>
                             <div class="meta-line"><span><i class="bi bi-geo-alt text-danger"></i> {{ $h['alamat'] }}</span></div>
+                            @if(!empty($h['kontak']) && $h['kontak'] !== '-')
+                                <div class="meta-line"><span><i class="bi bi-telephone text-primary"></i> {{ $h['kontak'] }}@if(!empty($h['kamar'])) • {{ $h['kamar'] }} Kamar @endif</span></div>
+                            @elseif(!empty($h['kamar']))
+                                <div class="meta-line"><span><i class="bi bi-door-open text-primary"></i> {{ $h['kamar'] }} Kamar</span></div>
+                            @endif
                             @if(!empty($h['destinasi_terdekat']))
                                 <div class="meta-line"><span><i class="bi bi-signpost-2 text-primary"></i> {{ $h['destinasi_terdekat'] }}</span></div>
                             @endif

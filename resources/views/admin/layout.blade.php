@@ -115,6 +115,7 @@ a{text-decoration:none;color:var(--primary)}
 
         <span class="sb-label">Kelola Konten</span>
         <a href="{{ route('admin.destinasi.index') }}" class="sb-link {{ request()->routeIs('admin.destinasi.*') ? 'active' : '' }}"><i class="bi bi-geo-alt-fill"></i> Destinasi Wisata <span class="sb-badge">{{ $cnt['destinasi'] }}</span></a>
+        <a href="{{ route('admin.hotel.index') }}" class="sb-link {{ request()->routeIs('admin.hotel.*') ? 'active' : '' }}"><i class="bi bi-building-fill"></i> Hotel & Akomodasi <span class="sb-badge">{{ $cnt['hotel'] ?? 0 }}</span></a>
         <a href="{{ route('admin.berita.index') }}" class="sb-link {{ request()->routeIs('admin.berita.*') ? 'active' : '' }}"><i class="bi bi-newspaper"></i> Berita <span class="sb-badge">{{ $cnt['berita'] }}</span></a>
         <a href="{{ route('admin.agenda.index') }}" class="sb-link {{ request()->routeIs('admin.agenda.*') ? 'active' : '' }}"><i class="bi bi-calendar-event"></i> Agenda & Event <span class="sb-badge">{{ $cnt['agenda'] }}</span></a>
         <a href="{{ route('admin.galeri.index') }}" class="sb-link {{ request()->routeIs('admin.galeri.*') ? 'active' : '' }}"><i class="bi bi-images"></i> Galeri Foto</a>

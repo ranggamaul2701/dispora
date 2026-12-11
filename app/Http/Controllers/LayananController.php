@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Agenda;
 use App\Models\Destinasi;
+use App\Models\Hotel;
 use Illuminate\Support\Str;
 
 require_once app_path('helpers.php');
@@ -101,7 +102,7 @@ class LayananController extends Controller
         return view('layanan.statistik', [
             'totalDestinasi'   => Destinasi::published()->count(),
             'totalAgenda'      => Agenda::published()->count(),
-            'totalHotel'       => count(config('pariwisata.hotels', [])),
+            'totalHotel'       => Hotel::published()->count(),
             'top'              => Destinasi::published()->orderByDesc('ulasan')->take(5)->get(),
             'kunjunganBulanan' => $kunjunganBulanan,
             'totalWisnus'      => 682973,
@@ -140,14 +141,14 @@ class LayananController extends Controller
         });
 
         $kategoriList = collect($destinasi)->pluck('kategori')->filter()->unique()->values();
-        $hotels = config('pariwisata.hotels', []);
+        $hotels = Hotel::published()->orderByDesc('bintang')->orderBy('nama')->get();
 
         return view('layanan.kalkulator', compact('destinasi', 'kategoriList', 'hotels'));
     }
 
     public function hotel()
     {
-        $hotels = collect(config('pariwisata.hotels', []));
+        $hotels = Hotel::published()->orderByDesc('bintang')->orderBy('nama')->get();
         $bintangList = $hotels->pluck('bintang')->unique()->sortDesc()->values();
 
         return view('layanan.hotel', compact('hotels', 'bintangList'));
@@ -201,7 +202,7 @@ class LayananController extends Controller
         });
 
         $kategoriList = collect($destinasi)->pluck('kategori')->filter()->unique()->values();
-        $hotels = config('pariwisata.hotels', []);
+        $hotels = Hotel::published()->orderByDesc('bintang')->orderBy('nama')->get();
 
         return view('layanan.itinerary', compact('destinasi', 'kategoriList', 'hotels'));
     }

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Agenda;
 use App\Models\Berita;
 use App\Models\Destinasi;
+use App\Models\Hotel;
 use App\Models\Pesan;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -1398,5 +1399,24 @@ Upaya ini sekaligus menjadi bagian dari pengembangan pariwisata berkelanjutan de
             'isi' => 'Halo, saya pelaku UMKM kuliner amplang dan kue tradisional Samarinda. Bagaimana prosedur dan syarat pendaftaran tenant untuk mengikuti agenda Festival Kuliner Tepian Mahakam mendatang?',
             'dibaca' => true,
         ]);
+
+        foreach (config('pariwisata.hotels', []) as $h) {
+            Hotel::create([
+                'nama'               => $h['nama'],
+                'slug'               => $h['slug'],
+                'bintang'            => $h['bintang'] ?? 3,
+                'harga'              => $h['harga'] ?? 400000,
+                'harga_label'        => $h['harga_label'] ?? ('Mulai Rp ' . number_format((int) ($h['harga'] ?? 400000), 0, ',', '.') . ' / malam'),
+                'area'               => $h['area'] ?? null,
+                'alamat'             => $h['alamat'] ?? '-',
+                'kontak'             => $h['kontak'] ?? null,
+                'kamar'              => $h['kamar'] ?? null,
+                'gambar'             => $h['gambar'] ?? null,
+                'deskripsi'          => $h['deskripsi'] ?? null,
+                'fasilitas'          => $h['fasilitas'] ?? [],
+                'destinasi_terdekat' => $h['destinasi_terdekat'] ?? null,
+                'is_published'       => true,
+            ]);
+        }
     }
 }

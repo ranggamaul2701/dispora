@@ -142,9 +142,14 @@
                 <div id="itinDestList" class="d-flex flex-column gap-2" style="max-height:440px;overflow-y:auto;padding-right:4px">
                     @foreach($destinasi as $d)
                         <div class="it-dest-row" data-name="{{ strtolower($d['nama']) }}" data-json="{{ json_encode($d) }}" onclick="tambahDestinasi(JSON.parse(this.dataset.json))">
-                            <div style="min-width:0">
-                                <div style="font-weight:700;font-size:.86rem;color:#0F172A" class="text-truncate">{{ $d['nama'] }}</div>
-                                <div style="font-size:.74rem;color:#64748B">{{ $d['kategori'] }} • {{ $d['harga'] }}</div>
+                            <div class="d-flex align-items-center gap-2" style="min-width:0">
+                                <img src="{{ $d['gambar'] }}" alt="{{ $d['nama'] }}" loading="lazy"
+                                     style="width:42px;height:42px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#F1F5F9"
+                                     onerror="this.src='{{ asset('images/no-image.png') }}'">
+                                <div style="min-width:0">
+                                    <div style="font-weight:700;font-size:.86rem;color:#0F172A" class="text-truncate">{{ $d['nama'] }}</div>
+                                    <div style="font-size:.74rem;color:#64748B">{{ $d['kategori'] }} • {{ $d['harga'] }}</div>
+                                </div>
                             </div>
                             <span class="btn btn-sm btn-primary rounded-circle p-0 d-flex align-items-center justify-content-center" style="width:26px;height:26px;flex-shrink:0">
                                 <i class="bi bi-plus-lg"></i>
@@ -241,6 +246,7 @@ function loadSavedPlan() {
                         plan[di].push({
                             id: f.id, nama: f.nama, kategori: f.kategori, harga: f.harga || 'Gratis',
                             tarif: f.tarif || 0, durasi: f.durasi || '1 - 2 Jam',
+                            gambar: f.gambar || '',
                             alamat: f.alamat || f.nama + ', Samarinda',
                             jam: slots[plan[di].length] || '16:00', catatan: ''
                         });
@@ -290,7 +296,8 @@ function tambahDestinasi(dest) {
     plan[aktifHari].push({
         id: dest.id, nama: dest.nama, kategori: dest.kategori,
         harga: dest.harga || 'Gratis', tarif: dest.tarif || 0,
-        durasi: dest.durasi || '1 - 2 Jam', alamat: dest.alamat || dest.nama + ', Samarinda',
+        durasi: dest.durasi || '1 - 2 Jam', gambar: dest.gambar || '',
+        alamat: dest.alamat || dest.nama + ', Samarinda',
         jam: slots[plan[aktifHari].length] || '16:00', catatan: ''
     });
     saveAndRender();
@@ -367,6 +374,7 @@ function loadSampleTrip(type) {
             return {
                 id: f.id || null, nama: f.nama || n, kategori: f.kategori || 'Wisata',
                 harga: f.harga || 'Gratis', tarif: f.tarif || 0, durasi: f.durasi || '1 - 2 Jam',
+                gambar: f.gambar || '',
                 alamat: f.alamat || n + ', Samarinda', jam: slots[idx] || '15:00', catatan: ''
             };
         });
@@ -441,8 +449,11 @@ function renderAll() {
     }
 
     cont.innerHTML = items.map(function (it, idx) {
+        var matched = !it.gambar ? masterDestinasi.find(function (m) { return m.nama === it.nama; }) : null;
+        var imgSrc = it.gambar || (matched && matched.gambar) || '{{ asset("images/no-image.png") }}';
         return '<div class="it-item">'
             + '<input type="time" class="it-time" value="' + it.jam + '" onchange="updateJam(' + idx + ', this.value)">'
+            + '<img src="' + escHtml(imgSrc) + '" alt="' + escHtml(it.nama) + '" style="width:48px;height:48px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#F1F5F9" onerror="this.src=\'{{ asset("images/no-image.png") }}\'">'
             + '<div style="flex:1;min-width:0">'
                 + '<div class="d-flex justify-content-between align-items-start gap-2">'
                     + '<div><div style="font-weight:800;color:var(--primary);font-size:.98rem">' + escHtml(it.nama) + '</div>'

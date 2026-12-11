@@ -203,8 +203,11 @@
                              onclick="toggleDestItem(this, event)">
                             <div class="d-flex align-items-center gap-2" style="min-width:0">
                                 <input type="checkbox" class="dest-checkbox" data-tarif="{{ $d['tarif'] }}" data-nama="{{ $d['nama'] }}"
-                                       style="width:17px;height:17px;accent-color:var(--primary)"
+                                       style="width:17px;height:17px;accent-color:var(--primary);flex-shrink:0"
                                        @checked(in_array($d['nama'], ['Tepian Mahakam', 'Islamic Center Samarinda']))>
+                                <img src="{{ $d['gambar'] }}" alt="{{ $d['nama'] }}" loading="lazy"
+                                     style="width:42px;height:42px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#F1F5F9"
+                                     onerror="this.src='{{ asset('images/no-image.png') }}'">
                                 <div style="min-width:0">
                                     <div style="font-weight:700;font-size:.88rem;color:#0F172A" class="text-truncate">{{ $d['nama'] }}</div>
                                     <div style="font-size:.74rem;color:#64748B">{{ $d['kategori'] }}</div>

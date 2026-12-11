@@ -114,6 +114,16 @@
     border-color: var(--primary);
     transform: translateY(-2px);
 }
+@media print {
+    header, footer, nav, .page-banner, .wa-float, #splash, .scroll-top, .no-print, .col-lg-4 {
+        display: none !important;
+    }
+    .col-lg-8 {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+}
 </style>
 @endpush
 
@@ -225,13 +235,33 @@
                         <label class="form-label-x">Tanggal Mulai</label>
                         <input id="tripTgl" type="date" class="form-input" onchange="saveAndRender()">
                     </div>
-                    <div class="col-md-4 d-flex gap-2">
+                    <div class="col-md-4 d-flex gap-2 no-print">
                         <button class="btn-d btn-blue flex-fill justify-content-center py-2" onclick="bagikanItinWA()" title="Kirim ke WhatsApp">
-                            <i class="bi bi-whatsapp"></i> Bagikan ke WhatsApp
+                            <i class="bi bi-whatsapp"></i> WhatsApp
+                        </button>
+                        <button class="btn-d btn-light-d py-2 px-3" onclick="window.print()" title="Cetak / Simpan PDF">
+                            <i class="bi bi-printer"></i>
                         </button>
                         <button class="btn-d btn-light-d py-2 px-3 text-danger" onclick="resetSemua()" title="Kosongkan Rencana">
                             <i class="bi bi-trash"></i>
                         </button>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label-x"><i class="bi bi-buildings text-primary me-1"></i> Hotel / Penginapan Pilihan</label>
+                        <select id="tripHotel" class="form-input" onchange="updateHotelTraveloka(); saveToStorage();">
+                            <option value="">— Tanpa Menginap / Belum Dipilih —</option>
+                            @foreach($hotels ?? [] as $h)
+                                <option value="{{ $h['nama'] }}">{{ $h['nama'] }} (★{{ $h['bintang'] }} • {{ $h['harga_label'] }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-flex gap-2 no-print">
+                        <a id="btnHotelTraveloka" target="_blank" rel="noopener" href="{{ route('hotel.index') }}" class="btn-d flex-fill justify-content-center py-2" style="background:#0194F3;color:#fff;font-size:.82rem">
+                            <i class="bi bi-box-arrow-up-right"></i> Cek Hotel
+                        </a>
+                        <a href="{{ route('kalkulator.index') }}" class="btn-d btn-orange justify-content-center py-2 px-3" style="font-size:.82rem" title="Hitung Estimasi Biaya">
+                            <i class="bi bi-calculator"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -255,10 +285,15 @@
                         <span><i class="bi bi-geo-alt text-primary me-1"></i><strong id="barDestCount">0</strong> Destinasi</span>
                         <span class="text-muted">•</span>
                         <span><i class="bi bi-clock text-warning me-1"></i>Estimasi: <strong id="barDurasi">0 Jam</strong></span>
+                        <span class="text-muted">•</span>
+                        <span><i class="bi bi-ticket-perforated text-success me-1"></i>Tiket: <strong id="barTiket">Rp 0</strong></span>
                     </div>
-                    <div class="d-flex gap-2">
+                    <div class="d-flex gap-2 no-print">
+                        <button type="button" class="btn btn-sm btn-outline-primary fw-bold px-2 py-1" style="font-size:.78rem;border-radius:8px" onclick="urutkanJam()" title="Urutkan jadwal berdasarkan jam">
+                            <i class="bi bi-sort-numeric-down me-1"></i> Urutkan Jam
+                        </button>
                         <button id="btnGoogleMapsRoute" class="btn btn-sm btn-success fw-bold px-3 py-1" style="font-size:.8rem;border-radius:8px" onclick="bukaRuteGoogleMaps()">
-                            <i class="bi bi-map-fill me-1"></i> Buka Rute di Google Maps
+                            <i class="bi bi-map-fill me-1"></i> Rute Maps
                         </button>
                     </div>
                 </div>
@@ -309,6 +344,34 @@ function escHtml(s) {
 
 function loadSavedPlan() {
     try {
+        var imp = localStorage.getItem('disporapar_samarinda_itinerary_import');
+        if (imp) {
+            localStorage.removeItem('disporapar_samarinda_itinerary_import');
+            var impData = JSON.parse(imp);
+            if (impData && Array.isArray(impData.destinasi) && impData.destinasi.length > 0) {
+                var days = Math.max(1, Math.min(7, impData.hari || 1));
+                plan = [];
+                for (var d = 0; d < days; d++) plan.push([]);
+                var defaultJams = ['08:30', '11:00', '14:00', '16:30', '19:00'];
+                impData.destinasi.forEach(function(nama, idx) {
+                    var found = masterDestinasi.find(function(m) { return m.nama === nama; });
+                    if (found) {
+                        var dayIdx = idx % days;
+                        var slot = plan[dayIdx].length;
+                        plan[dayIdx].push({
+                            id: found.id, nama: found.nama, kategori: found.kategori,
+                            icon: found.icon || 'bi-geo-alt', harga: found.harga || 'Gratis',
+                            tarif: found.tarif || 0, durasi: found.durasi || '1 - 2 Jam',
+                            alamat: found.alamat || found.nama + ', Samarinda',
+                            jam: defaultJams[slot] || '16:00', catatan: ''
+                        });
+                    }
+                });
+                aktifHari = 0;
+                saveToStorage();
+                return;
+            }
+        }
         var raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
             var data = JSON.parse(raw);
@@ -317,10 +380,27 @@ function loadSavedPlan() {
                 aktifHari = Math.min(data.aktifHari || 0, plan.length - 1);
                 if (data.tripNama) document.getElementById('tripNama').value = data.tripNama;
                 if (data.tripTgl) document.getElementById('tripTgl').value = data.tripTgl;
+                if (data.tripHotel && document.getElementById('tripHotel')) {
+                    document.getElementById('tripHotel').value = data.tripHotel;
+                }
             }
         }
     } catch (e) {
         console.warn('Gagal memuat local storage', e);
+    }
+    updateHotelTraveloka();
+}
+
+function updateHotelTraveloka() {
+    var sel = document.getElementById('tripHotel');
+    var btn = document.getElementById('btnHotelTraveloka');
+    if (!sel || !btn) return;
+    if (sel.value) {
+        btn.href = 'https://www.traveloka.com/id-id/search?q=' + encodeURIComponent(sel.value);
+        btn.innerHTML = '<i class="bi bi-box-arrow-up-right"></i> Pesan di Traveloka';
+    } else {
+        btn.href = '{{ route("hotel.index") }}';
+        btn.innerHTML = '<i class="bi bi-buildings"></i> Pilih Hotel';
     }
 }
 
@@ -329,6 +409,7 @@ function saveToStorage() {
         var data = {
             tripNama: document.getElementById('tripNama').value,
             tripTgl: document.getElementById('tripTgl').value,
+            tripHotel: document.getElementById('tripHotel') ? document.getElementById('tripHotel').value : '',
             plan: plan,
             aktifHari: aktifHari
         };
@@ -373,6 +454,7 @@ function tambahDestinasi(dest) {
         kategori: dest.kategori,
         icon: dest.icon || 'bi-geo-alt',
         harga: dest.harga || 'Gratis',
+        tarif: dest.tarif || 0,
         durasi: dest.durasi || '1 - 2 Jam',
         alamat: dest.alamat || dest.nama + ', Samarinda',
         jam: jam,
@@ -449,27 +531,35 @@ function resetSemua() {
     }
 }
 
+function urutkanJam() {
+    if (!plan[aktifHari] || plan[aktifHari].length < 2) return;
+    plan[aktifHari].sort(function(a, b) {
+        return (a.jam || '').localeCompare(b.jam || '');
+    });
+    saveAndRender();
+}
+
 // ── PRESET SAMPLE TRIPS ───────────────────────────────────
 function loadSampleTrip(type) {
     if (type === '1hari') {
         document.getElementById('tripNama').value = '1 Hari: Pesona Sungai & Heritage Samarinda';
         plan = [[
-            { nama: 'Islamic Center Samarinda', kategori: 'Wisata Religi', icon: 'bi-building', harga: 'Gratis', durasi: '1 - 2 Jam', alamat: 'Teluk Lerong Ulu, Sungai Kunjang', jam: '08:30', catatan: 'Foto arsitektur megah & menara pemandangan' },
-            { nama: 'Kampung Kuliner', kategori: 'Kuliner', icon: 'bi-cup-hot', harga: 'Mulai 15K', durasi: '1 Jam', alamat: 'Jl. Ahmad Dahlan, Samarinda', jam: '12:00', catatan: 'Makan siang Nasi Bekepor khas Kutai' },
-            { nama: 'Wisata Sungai Mahakam', kategori: 'Wisata Air', icon: 'bi-compass', harga: 'Rp 50.000', durasi: '2 Jam', alamat: 'Dermaga Pasar Pagi, Samarinda', jam: '15:30', catatan: 'Naik kapal wisata menyusuri Sungai Mahakam' },
-            { nama: 'Tepian Mahakam', kategori: 'Wisata Alam', icon: 'bi-water', harga: 'Gratis', durasi: '2 Jam', alamat: 'Jl. Gajah Mada, Samarinda', jam: '18:00', catatan: 'Menikmati sunset & kuliner malam di pinggir sungai' }
+            { nama: 'Islamic Center Samarinda', kategori: 'Wisata Religi', icon: 'bi-building', harga: 'Gratis', tarif: 0, durasi: '1 - 2 Jam', alamat: 'Jl. Slamet Riyadi, Teluk Lerong Ulu', jam: '08:30', catatan: 'Foto arsitektur megah & menara pemandangan' },
+            { nama: 'Citra Niaga Samarinda', kategori: 'Wisata Budaya', icon: 'bi-shop', harga: 'Gratis', tarif: 0, durasi: '1 - 2 Jam', alamat: 'Jl. Niaga Selatan, Samarinda Kota', jam: '12:00', catatan: 'Belanja kerajinan & kuliner khas Samarinda' },
+            { nama: 'Tepian Mahakam', kategori: 'Wisata Alam', icon: 'bi-water', harga: 'Gratis', tarif: 0, durasi: '1 - 3 Jam', alamat: 'Jl. Gajah Mada, Samarinda Ulu', jam: '16:30', catatan: 'Menikmati sunset di tepian Sungai Mahakam' },
+            { nama: 'Mahakam Lampion Garden', kategori: 'Wisata Kuliner', icon: 'bi-lamp', harga: 'Gratis', tarif: 0, durasi: '1 - 2 Jam', alamat: 'Jl. Slamet Riyadi No. 75, Karang Asam', jam: '19:00', catatan: 'Wisata malam & kuliner keluarga' }
         ]];
         aktifHari = 0;
     } else if (type === '2hari') {
         document.getElementById('tripNama').value = '2 Hari: Eksplorasi Budaya & Alam Tropis';
         plan = [
             [
-                { nama: 'Islamic Center Samarinda', kategori: 'Wisata Religi', icon: 'bi-building', harga: 'Gratis', durasi: '1.5 Jam', alamat: 'Sungai Kunjang', jam: '09:00', catatan: 'Kunjungan pagi sebelum terik' },
-                { nama: 'Tepian Mahakam', kategori: 'Wisata Alam', icon: 'bi-water', harga: 'Gratis', durasi: '2 Jam', alamat: 'Jl. Gajah Mada', jam: '16:00', catatan: 'Santai sore & ngopi di Tepian' }
+                { nama: 'Islamic Center Samarinda', kategori: 'Wisata Religi', icon: 'bi-building', harga: 'Gratis', tarif: 0, durasi: '1 - 2 Jam', alamat: 'Jl. Slamet Riyadi, Teluk Lerong Ulu', jam: '09:00', catatan: 'Kunjungan pagi sebelum terik' },
+                { nama: 'Tepian Mahakam', kategori: 'Wisata Alam', icon: 'bi-water', harga: 'Gratis', tarif: 0, durasi: '1 - 3 Jam', alamat: 'Jl. Gajah Mada', jam: '16:30', catatan: 'Santai sore & ngopi di Tepian' }
             ],
             [
-                { nama: 'Kebun Raya Unmul', kategori: 'Wisata Alam', icon: 'bi-tree', harga: 'Rp 10.000', durasi: '2 - 3 Jam', alamat: 'Lempake, Samarinda Utara', jam: '09:30', catatan: 'Keliling danau & museum kayu' },
-                { nama: 'Kampung Kuliner', kategori: 'Kuliner', icon: 'bi-cup-hot', harga: 'Mulai 15K', durasi: '1.5 Jam', alamat: 'Pasar Pagi', jam: '13:00', catatan: 'Beli oleh-oleh Amplang Kuku Macan' }
+                { nama: 'Desa Budaya Pampang', kategori: 'Wisata Budaya', icon: 'bi-bank', harga: 'Rp 20.000', tarif: 20000, durasi: '2 - 3 Jam', alamat: 'Sungai Siring, Samarinda Utara', jam: '10:00', catatan: 'Menyaksikan tarian adat Dayak Kenyah' },
+                { nama: 'Air Terjun Tanah Merah', kategori: 'Wisata Alam', icon: 'bi-tree', harga: 'Rp 10.000', tarif: 10000, durasi: '2 Jam', alamat: 'Tanah Merah, Samarinda Utara', jam: '14:00', catatan: 'Menikmati wisata alam asri' }
             ]
         ];
         aktifHari = 0;
@@ -477,16 +567,16 @@ function loadSampleTrip(type) {
         document.getElementById('tripNama').value = '3 Hari: Jelajah Lengkap Samarinda Kota Tepian';
         plan = [
             [
-                { nama: 'Islamic Center Samarinda', kategori: 'Wisata Religi', icon: 'bi-building', harga: 'Gratis', durasi: '1.5 Jam', alamat: 'Sungai Kunjang', jam: '09:00', catatan: 'Masjid termegah di Asia Tenggara' },
-                { nama: 'Tepian Mahakam', kategori: 'Wisata Alam', icon: 'bi-water', harga: 'Gratis', durasi: '2 Jam', alamat: 'Jl. Gajah Mada', jam: '16:30', catatan: 'Sunset Sungai Mahakam' }
+                { nama: 'Islamic Center Samarinda', kategori: 'Wisata Religi', icon: 'bi-building', harga: 'Gratis', tarif: 0, durasi: '1 - 2 Jam', alamat: 'Jl. Slamet Riyadi', jam: '09:00', catatan: 'Masjid termegah di Kalimantan Timur' },
+                { nama: 'Mahakam Lampion Garden', kategori: 'Wisata Kuliner', icon: 'bi-lamp', harga: 'Gratis', tarif: 0, durasi: '2 Jam', alamat: 'Jl. Slamet Riyadi No. 75', jam: '18:30', catatan: 'Taman lampion & kuliner malam' }
             ],
             [
-                { nama: 'Kebun Raya Unmul', kategori: 'Wisata Alam', icon: 'bi-tree', harga: 'Rp 10.000', durasi: '3 Jam', alamat: 'Lempake', jam: '09:00', catatan: 'Eksplorasi flora tropis Kalimantan' },
-                { nama: 'Wisata Sungai Mahakam', kategori: 'Wisata Air', icon: 'bi-compass', harga: 'Rp 50.000', durasi: '2 Jam', alamat: 'Dermaga Samarinda', jam: '15:30', catatan: 'Kapal pesiar wisata Mahakam' }
+                { nama: 'Desa Budaya Pampang', kategori: 'Wisata Budaya', icon: 'bi-bank', harga: 'Rp 20.000', tarif: 20000, durasi: '3 Jam', alamat: 'Sungai Siring, Samarinda Utara', jam: '09:30', catatan: 'Lamin Adat & kerajinan manik Dayak' },
+                { nama: 'Jungle Water World Samarinda', kategori: 'Wisata Air', icon: 'bi-water', harga: 'Rp 50.000', tarif: 50000, durasi: '3 Jam', alamat: 'Jl. Poros Samarinda-Bontang Km. 24', jam: '13:30', catatan: 'Wahana air keluarga' }
             ],
             [
-                { nama: 'Museum Mulawarman', kategori: 'Wisata Budaya', icon: 'bi-bank', harga: 'Rp 5.000', durasi: '2 Jam', alamat: 'Tenggarong / Samarinda Seberang', jam: '10:00', catatan: 'Peninggalan Kesultanan Kutai Kartanegara' },
-                { nama: 'Kampung Kuliner', kategori: 'Kuliner', icon: 'bi-cup-hot', harga: 'Mulai 15K', durasi: '2 Jam', alamat: 'Pusat Kota', jam: '13:30', catatan: 'Belanja Sarung Samarinda & souvenir' }
+                { nama: 'Museum Kota Samarinda', kategori: 'Wisata Budaya', icon: 'bi-bank', harga: 'Gratis', tarif: 0, durasi: '1 - 2 Jam', alamat: 'Jl. Bhayangkara No. 1', jam: '09:30', catatan: 'Sejarah perkembangan Kota Samarinda' },
+                { nama: 'Kampung Tenun Samarinda', kategori: 'Wisata Budaya', icon: 'bi-palette', harga: 'Gratis', tarif: 0, durasi: '1 - 2 Jam', alamat: 'Samarinda Seberang', jam: '13:00', catatan: 'Belanja Sarung Tenun khas Samarinda' }
             ]
         ];
         aktifHari = 0;
@@ -602,11 +692,15 @@ function renderSummaryBar() {
 
     // Estimasi hitungan durasi (ambil angka durasi jika ada)
     var totalJam = 0;
+    var totalTiket = 0;
     items.forEach(function(it) {
         var match = (it.durasi || '').match(/(\d+)/);
         totalJam += match ? +match[1] : 1.5;
+        totalTiket += (+it.tarif || 0);
     });
     document.getElementById('barDurasi').textContent = (totalJam > 0 ? totalJam + ' Jam' : '0 Jam');
+    var tiketEl = document.getElementById('barTiket');
+    if (tiketEl) tiketEl.textContent = 'Rp ' + totalTiket.toLocaleString('id-ID');
 }
 
 function renderTimeline() {

@@ -245,14 +245,20 @@
                 <h5 class="box-title" style="font-size:1rem"><i class="bi bi-truck me-2 text-primary"></i>2. Akomodasi & Transportasi</h5>
                 <div class="row g-3">
                     <div class="col-sm-7">
-                        <label class="form-label-x"><i class="bi bi-building text-primary me-1"></i> Pilihan Penginapan (per malam)</label>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <label class="form-label-x mb-1"><i class="bi bi-building text-primary me-1"></i> Pilihan Hotel / Penginapan (per malam)</label>
+                            <a href="{{ route('hotel.index') }}" style="font-size:.75rem;font-weight:700">Lihat Foto Hotel <i class="bi bi-arrow-right"></i></a>
+                        </div>
                         <select id="inap" class="form-input">
                             <option value="0">Tidak Menginap (Pulang Hari) — Rp 0</option>
                             <option value="150000">Homestay / Guest House — Rp 150.000</option>
-                            <option value="300000">Hotel Bintang 2 — Rp 300.000</option>
-                            <option value="550000" selected>Hotel Bintang 3 (Nyaman) — Rp 550.000</option>
-                            <option value="950000">Hotel Bintang 4 (Bisnis / Mewah) — Rp 950.000</option>
-                            <option value="1600000">Hotel Bintang 5 / Resort — Rp 1.600.000</option>
+                            @foreach($hotels ?? [] as $h)
+                                <option value="{{ $h['harga'] }}" @selected((int)request('hotel') === (int)$h['harga'] || (!request('hotel') && $h['slug'] === 'hotel-selyca-mulia-samarinda'))>
+                                    {{ $h['nama'] }} (★{{ $h['bintang'] }}) — Rp {{ number_format($h['harga'], 0, ',', '.') }}
+                                </option>
+                            @endforeach
+                            <option value="950000">Hotel Bintang 4 Premium / Suite — Rp 950.000</option>
+                            <option value="1600000">Resort / Villa Eksklusif — Rp 1.600.000</option>
                         </select>
                     </div>
                     <div class="col-sm-5">
@@ -359,7 +365,7 @@
                         <div class="calc-dest-item {{ in_array($d['nama'], ['Tepian Mahakam', 'Islamic Center Samarinda']) ? 'selected' : '' }}"
                              data-cat="{{ $d['kategori'] }}"
                              data-name="{{ strtolower($d['nama']) }}"
-                             onclick="toggleDestItem(this)">
+                             onclick="toggleDestItem(this, event)">
                             <input type="checkbox" class="dest-checkbox" data-tarif="{{ $d['tarif'] }}" data-nama="{{ $d['nama'] }}"
                                    style="width:18px;height:18px;accent-color:var(--primary)"
                                    @checked(in_array($d['nama'], ['Tepian Mahakam', 'Islamic Center Samarinda']))>
@@ -442,9 +448,9 @@
                         <button class="btn-d btn-light-d flex-fill justify-content-center py-2" onclick="window.print()">
                             <i class="bi bi-printer"></i> Cetak / Simpan PDF
                         </button>
-                        <a href="{{ route('itinerary.index') }}" class="btn-d btn-orange flex-fill justify-content-center py-2" title="Susun Jam dan Rute Hariannya">
-                            <i class="bi bi-signpost-2-fill"></i> Buka Itinerary
-                        </a>
+                        <button type="button" class="btn-d btn-orange flex-fill justify-content-center py-2" onclick="kirimKeItinerary()" title="Susun Jam dan Rute Hariannya">
+                            <i class="bi bi-signpost-2-fill"></i> Buat Itinerary
+                        </button>
                     </div>
                 </div>
             </div>
@@ -480,10 +486,9 @@ function applyMakanPreset(val) {
     hitung();
 }
 
-function toggleDestItem(div) {
+function toggleDestItem(div, ev) {
     var chk = div.querySelector('.dest-checkbox');
-    // Jika klik langsung di checkbox, biarkan default, jika di card toggle
-    if (event.target !== chk) {
+    if (!ev || ev.target !== chk) {
         chk.checked = !chk.checked;
     }
     div.classList.toggle('selected', chk.checked);
@@ -527,43 +532,43 @@ function loadPreset(type, card) {
         document.getElementById('olehAmplang').checked = true;
         document.getElementById('olehSarung').checked = false;
         document.getElementById('olehManik').checked = false;
-        selectSpecificDest(['Tepian Mahakam', 'Kebun Raya Unmul']);
+        selectSpecificDest(['Tepian Mahakam', 'Citra Niaga']);
     } else if (type === 'pasangan') {
         document.getElementById('orang').value = 2;
         document.getElementById('hari').value = 2;
         document.getElementById('malam').value = 1;
-        document.getElementById('inap').value = '550000';
-        document.getElementById('transport').value = '75000'; // Motor
+        document.getElementById('inap').value = '540000';
+        document.getElementById('transport').value = '75000';
         document.getElementById('makanPreset').value = '70000';
         document.getElementById('makan').value = 70000;
         document.getElementById('olehAmplang').checked = true;
         document.getElementById('olehSarung').checked = false;
         document.getElementById('olehManik').checked = true;
-        selectSpecificDest(['Tepian Mahakam', 'Islamic Center Samarinda', 'Wisata Sungai Mahakam']);
+        selectSpecificDest(['Tepian Mahakam', 'Islamic Center Samarinda', 'Mahakam Lampion Garden']);
     } else if (type === 'keluarga') {
         document.getElementById('orang').value = 4;
         document.getElementById('hari').value = 3;
         document.getElementById('malam').value = 2;
-        document.getElementById('inap').value = '950000'; // Bintang 4
-        document.getElementById('transport').value = '250000'; // Mobil
+        document.getElementById('inap').value = '680000';
+        document.getElementById('transport').value = '250000';
         document.getElementById('makanPreset').value = '70000';
         document.getElementById('makan').value = 70000;
         document.getElementById('olehAmplang').checked = true;
         document.getElementById('olehSarung').checked = true;
         document.getElementById('olehManik').checked = true;
-        selectSpecificDest(['Tepian Mahakam', 'Islamic Center Samarinda', 'Kebun Raya Unmul', 'Kampung Kuliner', 'Wisata Sungai Mahakam']);
+        selectSpecificDest(['Tepian Mahakam', 'Islamic Center Samarinda', 'Jungle Water World', 'Desa Budaya Pampang', 'Mahakam Lampion Garden']);
     } else if (type === 'eksklusif') {
         document.getElementById('orang').value = 2;
         document.getElementById('hari').value = 2;
         document.getElementById('malam').value = 1;
-        document.getElementById('inap').value = '950000';
-        document.getElementById('transport').value = '450000'; // Supir + BBM
+        document.getElementById('inap').value = '720000';
+        document.getElementById('transport').value = '450000';
         document.getElementById('makanPreset').value = '120000';
         document.getElementById('makan').value = 120000;
         document.getElementById('olehAmplang').checked = true;
         document.getElementById('olehSarung').checked = true;
         document.getElementById('olehManik').checked = true;
-        selectSpecificDest(['Islamic Center Samarinda', 'Wisata Sungai Mahakam', 'Museum Mulawarman']);
+        selectSpecificDest(['Islamic Center Samarinda', 'Museum Kota Samarinda', 'Kampung Tenun']);
     }
 
     hitung();
@@ -696,6 +701,24 @@ function bagikanWhatsApp() {
         + window.location.href;
 
     window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank');
+}
+
+function kirimKeItinerary() {
+    var hari = Math.max(1, Math.min(7, +document.getElementById('hari').value || 1));
+    var dests = [];
+    document.querySelectorAll('.dest-checkbox:checked').forEach(function(c) {
+        dests.push(c.dataset.nama);
+    });
+    var inapSel = document.getElementById('inap');
+    var hotelText = inapSel.options[inapSel.selectedIndex] ? inapSel.options[inapSel.selectedIndex].text : '';
+    try {
+        localStorage.setItem('disporapar_samarinda_itinerary_import', JSON.stringify({
+            hari: hari,
+            destinasi: dests,
+            hotel: hotelText
+        }));
+    } catch (e) {}
+    window.location.href = '{{ route("itinerary.index") }}';
 }
 
 // Event Listeners

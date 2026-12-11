@@ -50,8 +50,17 @@ class LayananController extends Controller
         });
 
         $kategoriList = collect($destinasi)->pluck('kategori')->filter()->unique()->values();
+        $hotels = config('pariwisata.hotels', []);
 
-        return view('layanan.kalkulator', compact('destinasi', 'kategoriList'));
+        return view('layanan.kalkulator', compact('destinasi', 'kategoriList', 'hotels'));
+    }
+
+    public function hotel()
+    {
+        $hotels = collect(config('pariwisata.hotels', []));
+        $bintangList = $hotels->pluck('bintang')->unique()->sortDesc()->values();
+
+        return view('layanan.hotel', compact('hotels', 'bintangList'));
     }
 
     public function kalender()
@@ -102,7 +111,8 @@ class LayananController extends Controller
         });
 
         $kategoriList = collect($destinasi)->pluck('kategori')->filter()->unique()->values();
+        $hotels = config('pariwisata.hotels', []);
 
-        return view('layanan.itinerary', compact('destinasi', 'kategoriList'));
+        return view('layanan.itinerary', compact('destinasi', 'kategoriList', 'hotels'));
     }
 }

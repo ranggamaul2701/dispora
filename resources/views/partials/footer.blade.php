@@ -31,6 +31,7 @@
                 <h6 class="footer-heading">Layanan</h6>
                 <ul class="footer-links">
                     <li><a href="{{ route('peta.index') }}">Peta Wisata</a></li>
+                    <li><a href="{{ route('hotel.index') }}">Hotel & Penginapan</a></li>
                     <li><a href="{{ route('kalender.index') }}">Kalender Event</a></li>
                     <li><a href="{{ route('kalkulator.index') }}">Kalkulator Biaya</a></li>
                     <li><a href="{{ route('itinerary.index') }}">Itinerary Builder</a></li>

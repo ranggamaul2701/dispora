@@ -36,6 +36,7 @@ Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');
 Route::get('/agenda/{agenda}', [AgendaController::class, 'show'])->name('agenda.show');
 
 Route::get('/peta-wisata', [LayananController::class, 'peta'])->name('peta.index');
+Route::get('/hotel', [LayananController::class, 'hotel'])->name('hotel.index');
 Route::get('/statistik', [LayananController::class, 'statistik'])->name('statistik.index');
 Route::get('/kalkulator-wisata', [LayananController::class, 'kalkulator'])->name('kalkulator.index');
 Route::get('/kalender', [LayananController::class, 'kalender'])->name('kalender.index');

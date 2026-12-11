@@ -25,10 +25,11 @@
                 <li class="nav-item"><a class="nav-link nav-link-custom {{ request()->routeIs('agenda.*') ? 'active' : '' }}" href="{{ route('agenda.index') }}">Agenda</a></li>
 
                 <li class="nav-item dropdown">
-                    <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('peta.*','statistik.*','kalkulator.*','kalender.*','itinerary.*') ? 'active' : '' }}"
+                    <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('peta.*','hotel.*','statistik.*','kalkulator.*','kalender.*','itinerary.*') ? 'active' : '' }}"
                        href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Layanan</a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="{{ route('peta.index') }}"><i class="bi bi-map me-2"></i>Peta Wisata</a></li>
+                        <li><a class="dropdown-item" href="{{ route('hotel.index') }}"><i class="bi bi-buildings me-2"></i>Hotel & Penginapan</a></li>
                         <li><a class="dropdown-item" href="{{ route('kalender.index') }}"><i class="bi bi-calendar2-check me-2"></i>Kalender Event</a></li>
                         <li><a class="dropdown-item" href="{{ route('kalkulator.index') }}"><i class="bi bi-calculator me-2"></i>Kalkulator Biaya</a></li>
                         <li><a class="dropdown-item" href="{{ route('itinerary.index') }}"><i class="bi bi-signpost-split me-2"></i>Itinerary Builder</a></li>

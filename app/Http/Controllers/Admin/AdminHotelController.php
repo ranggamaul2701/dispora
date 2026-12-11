@@ -85,6 +85,7 @@ class AdminHotelController extends Controller
             'deskripsi'          => ['nullable', 'string'],
             'fasilitas'          => ['nullable', 'string', 'max:1000'],
             'destinasi_terdekat' => ['nullable', 'string', 'max:255'],
+            'traveloka_url'      => ['nullable', 'url', 'max:500'],
             'foto'               => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'is_published'       => ['nullable', 'boolean'],
         ]);
@@ -116,6 +117,7 @@ class AdminHotelController extends Controller
             'deskripsi'          => $validated['deskripsi'] ?? null,
             'fasilitas'          => $fasilitas,
             'destinasi_terdekat' => $validated['destinasi_terdekat'] ?? null,
+            'traveloka_url'      => $validated['traveloka_url'] ?? null,
             'is_published'       => $request->boolean('is_published', true),
         ];
     }

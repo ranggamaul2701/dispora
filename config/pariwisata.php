@@ -26,6 +26,7 @@ return [
         [
             'slug'               => 'hotel-mercure-samarinda',
             'nama'               => 'Hotel Mercure Samarinda',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/mercure-samarinda-9000000807972',
             'bintang'            => 4,
             'harga'              => 680000,
             'harga_label'        => 'Mulai Rp 680.000 / malam',
@@ -52,6 +53,7 @@ return [
             'deskripsi'          => 'Akomodasi bisnis dan keluarga dengan pemandangan Sungai Mahakam serta akses jalan kaki ke pusat perbelanjaan Citra Niaga.',
             'fasilitas'          => ['WiFi Cepat', 'Kolam Renang', 'Sarapan', 'Ruang Rapat', 'Parkir Luas'],
             'destinasi_terdekat' => 'Citra Niaga (0,6 km) • Tepian Mahakam (1,4 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/swiss-belhotel-borneo-samarinda-62294',
         ],
         [
             'slug'               => 'fugo-hotel-samarinda',
@@ -67,6 +69,7 @@ return [
             'deskripsi'          => 'Hotel kontemporer berkapasitas 245 kamar yang terintegrasi langsung dengan BIG Mall Samarinda dan menghadap Sungai Mahakam.',
             'fasilitas'          => ['WiFi Cepat', 'Kolam Renang Infinity', 'Sarapan', 'Akses Langsung Mall', 'Spa & Gym'],
             'destinasi_terdekat' => 'Mahakam Lampion Garden (2,4 km) • Islamic Center (3,5 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/fugo-hotel-samarinda-bigmall-9000001135611',
         ],
         [
             'slug'               => 'hotel-aston-samarinda',
@@ -82,6 +85,7 @@ return [
             'deskripsi'          => 'Hotel pilihan wisatawan dan keluarga dengan 165 kamar luas, kolam renang indoor, serta dekat dengan Museum Kota Samarinda.',
             'fasilitas'          => ['WiFi Cepat', 'Kolam Renang Indoor', 'Sarapan', 'Gym', 'Parkir Valet'],
             'destinasi_terdekat' => 'Museum Kota Samarinda (1,1 km) • Buddhist Centre (3,5 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/aston-samarinda-hotel--convention-center-230554',
         ],
         [
             'slug'               => 'hotel-mesra-samarinda',
@@ -97,6 +101,7 @@ return [
             'deskripsi'          => 'Hotel ikonik berbintang 4 dengan 258 kamar, taman asri, dan fasilitas konvensi di kawasan strategis Jalan Pahlawan.',
             'fasilitas'          => ['WiFi Gratis', 'Kolam Renang', 'Sarapan', 'Ballroom', 'Parkir Luas'],
             'destinasi_terdekat' => 'Museum Kota Samarinda (1,4 km) • Citra Niaga (1,8 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/mesra-business--resort-hotel-1000000490003',
         ],
         [
             'slug'               => 'hotel-bumi-senyiur-samarinda',
@@ -112,6 +117,7 @@ return [
             'deskripsi'          => 'Hotel klasik dengan layanan ramah dan kuliner Nusantara, sangat dekat dengan Mahakam Lampion Garden dan Islamic Center.',
             'fasilitas'          => ['WiFi Gratis', 'Kolam Renang', 'Sarapan', 'Restoran', 'Parkir Luas'],
             'destinasi_terdekat' => 'Mahakam Lampion Garden (1,5 km) • Islamic Center (2,1 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/hotel-bumi-senyiur-3000010000878',
         ],
         [
             'slug'               => 'hotel-harris-samarinda',
@@ -127,6 +133,7 @@ return [
             'deskripsi'          => 'Hotel bernuansa ceria dan modern di tepian Sungai Mahakam, strategis menuju Kampung Tenun dan Kampung Ketupat.',
             'fasilitas'          => ['WiFi Cepat', 'Kolam Renang', 'Sarapan', 'Area Bermain Anak', 'Parkir Gratis'],
             'destinasi_terdekat' => 'Kampung Ketupat (1,8 km) • Kampung Tenun (2,0 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/harris-hotel-samarinda-3000010013612',
         ],
         [
             'slug'               => 'hotel-tranz-mav-samarinda',
@@ -142,6 +149,7 @@ return [
             'deskripsi'          => 'Hotel bintang 4 bergaya modern di koridor Teuku Umar dengan akses cepat ke kawasan bisnis dan wisata tepi sungai.',
             'fasilitas'          => ['WiFi Cepat', 'Sarapan', 'Restoran', 'Ruang Rapat', 'Parkir Gratis'],
             'destinasi_terdekat' => 'Mahakam Lampion Garden (2,8 km) • Islamic Center (4,1 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/tranzmav-hotel-samarinda-9000003307667',
         ],
         [
             'slug'               => 'hotel-five-premiere-samarinda',
@@ -157,6 +165,7 @@ return [
             'deskripsi'          => 'Penginapan strategis di kawasan Bugis yang dekat dengan kantor Disporapar, Museum Kota Samarinda, dan pusat perbelanjaan.',
             'fasilitas'          => ['WiFi Gratis', 'Sarapan', 'Restoran', 'Parkir Gratis', 'Resepsionis 24 Jam'],
             'destinasi_terdekat' => 'Museum Kota Samarinda (1,0 km) • Islamic Center (3,2 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/five-premiere-hotel-9000003252886',
         ],
         [
             'slug'               => 'hotel-horison-samarinda',
@@ -172,6 +181,7 @@ return [
             'deskripsi'          => 'Hotel bintang 3 nyaman dengan 108 kamar dan harga terjangkau untuk wisatawan keluarga maupun perjalanan dinas.',
             'fasilitas'          => ['WiFi Gratis', 'Sarapan', 'Restoran', 'Parkir Gratis', 'AC'],
             'destinasi_terdekat' => 'Citra Niaga (0,8 km) • Tepian Mahakam (1,6 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/horison-samarinda-3000010000309',
         ],
         [
             'slug'               => 'hotel-grand-kartika-samarinda',
@@ -187,10 +197,12 @@ return [
             'deskripsi'          => 'Akomodasi bintang 3 di pusat perdagangan Pasar Pagi, selangkah dari kawasan belanja legendaris Citra Niaga.',
             'fasilitas'          => ['WiFi Gratis', 'Sarapan', 'Restoran', 'Ruang Rapat', 'Parkir Gratis'],
             'destinasi_terdekat' => 'Citra Niaga (0,3 km) • Dermaga Mahakam Ilir (0,9 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/hotel-grand-kartika--9000000882174',
         ],
         [
             'slug'               => 'hotel-ibis-samarinda',
             'nama'               => 'Hotel Ibis Samarinda',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/ibis-samarinda-9000000807973',
             'bintang'            => 3,
             'harga'              => 480000,
             'harga_label'        => 'Mulai Rp 480.000 / malam',
@@ -217,6 +229,7 @@ return [
             'deskripsi'          => 'Hotel butik bintang 3 dengan desain ringkas dan lokasi strategis di koridor niaga Jalan Mulawarman.',
             'fasilitas'          => ['WiFi Gratis', 'Sarapan', 'Kopi & Lounge', 'AC', 'Parkir Gratis'],
             'destinasi_terdekat' => 'Citra Niaga (0,5 km) • Klenteng Thien Le Kong (1,2 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/zoom-hotel-mulawarman-3000020019053',
         ],
         [
             'slug'               => 'hotel-verona-samarinda',
@@ -262,6 +275,7 @@ return [
             'deskripsi'          => 'Hotel bernuansa tenang di kawasan Gunung Kelua, dekat area kampus dan akses menuju wisata Samarinda Utara.',
             'fasilitas'          => ['WiFi Gratis', 'Kolam Renang', 'Sarapan', 'Ruang Rapat', 'Parkir Luas'],
             'destinasi_terdekat' => 'Bumi Sempaja Waterpark (2,4 km) • Naureen Mini Garden (3,1 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/puri-senyiur-hotel--9000001109690',
         ],
         [
             'slug'               => 'hotel-fox-lite-samarinda',
@@ -277,6 +291,7 @@ return [
             'deskripsi'          => 'Hotel gaya hidup kontemporer di kawasan Temindung dengan kamar bersih dan akses cepat ke pusat kota.',
             'fasilitas'          => ['WiFi Cepat', 'Sarapan', 'Restoran', 'Gym', 'Parkir Gratis'],
             'destinasi_terdekat' => 'Buddhist Centre (1,9 km) • Museum Kota (2,2 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/fox-lite-hotel-samarinda-9000001073049',
         ],
         [
             'slug'               => 'hotel-royal-park-samarinda',
@@ -307,6 +322,7 @@ return [
             'deskripsi'          => 'Hotel strategis di koridor kuliner Jalan Gatot Subroto dengan 80 kamar nyaman dan pelayanan ramah.',
             'fasilitas'          => ['WiFi Gratis', 'Sarapan', 'Restoran', 'Parkir Gratis', 'AC'],
             'destinasi_terdekat' => 'Museum Kota (1,2 km) • Citra Niaga (1,9 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/golden-season-hotel-9000003365747',
         ],
         [
             'slug'               => 'icon-city-hotel-samarinda',
@@ -322,6 +338,7 @@ return [
             'deskripsi'          => 'Hotel modern ringkas dengan 55 kamar di kawasan Temindung, ideal untuk wisatawan keluarga maupun transit.',
             'fasilitas'          => ['WiFi Cepat', 'Sarapan', 'Parkir Gratis', 'AC', 'Resepsionis 24 Jam'],
             'destinasi_terdekat' => 'Buddhist Centre (1,8 km) • Taman Salma Shofa (4,5 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/icon-city-hotel-samarinda-9000007507621',
         ],
         [
             'slug'               => 'hotel-yello-samarinda',
@@ -352,6 +369,7 @@ return [
             'deskripsi'          => 'Hotel bintang 3 berkapasitas 112 kamar di pusat kota dengan akses mudah ke area perkantoran dan Tepian Mahakam.',
             'fasilitas'          => ['WiFi Gratis', 'Sarapan', 'Ruang Rapat', 'Parkir Gratis', 'AC'],
             'destinasi_terdekat' => 'Citra Niaga (0,7 km) • Museum Kota (1,2 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/radja-hotel-samarinda-3000010005390',
         ],
         [
             'slug'               => 'hotel-amaris-samarinda',
@@ -367,6 +385,7 @@ return [
             'deskripsi'          => 'Smart hotel bintang 2 jaringan Santika Indonesia dengan 102 kamar bersih dan lokasi strategis di Samarinda Ulu.',
             'fasilitas'          => ['WiFi Cepat', 'Sarapan', 'Parkir Gratis', 'AC', 'Safe Deposit Box'],
             'destinasi_terdekat' => 'Museum Kota Samarinda (1,7 km) • Islamic Center (3,4 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/amaris-hotel-samarinda-1000000470455',
         ],
         [
             'slug'               => 'hotel-grand-sawit-samarinda',
@@ -397,6 +416,7 @@ return [
             'deskripsi'          => 'Penginapan hemat bintang 2 berkapasitas 75 kamar di kawasan Lambung Mangkurat, cocok untuk perjalanan singkat.',
             'fasilitas'          => ['WiFi Gratis', 'Sarapan', 'Parkir Gratis', 'AC', 'Resepsionis 24 Jam'],
             'destinasi_terdekat' => 'Bukit Steling (2,2 km) • Citra Niaga (2,1 km)',
+            'traveloka_url'      => 'https://www.traveloka.com/id-id/hotel/indonesia/diamond-hotel-samarinda-3000010005360',
         ],
     ],
 ];

@@ -30,6 +30,7 @@
                     <div class="col-12"><label class="f-label">Deskripsi Hotel</label><textarea class="f-input" rows="4" name="deskripsi" placeholder="Deskripsi singkat keunggulan lokasi & fasilitas hotel...">{{ old('deskripsi', $item?->deskripsi) }}</textarea></div>
                     <div class="col-12"><label class="f-label">Fasilitas</label><input class="f-input" name="fasilitas" value="{{ old('fasilitas', is_array($item?->fasilitas) ? implode(', ', $item->fasilitas) : '') }}" placeholder="WiFi Cepat, Kolam Renang, Sarapan, Parkir Gratis"><div class="f-hint">Pisahkan setiap fasilitas dengan tanda koma.</div></div>
                     <div class="col-12"><label class="f-label">Destinasi Terdekat (Opsional)</label><input class="f-input" name="destinasi_terdekat" value="{{ old('destinasi_terdekat', $item?->destinasi_terdekat) }}" placeholder="Tepian Mahakam (1,1 km) • Citra Niaga (0,9 km)"></div>
+                    <div class="col-12"><label class="f-label">Link Langsung Traveloka (Opsional)</label><input type="url" class="f-input" name="traveloka_url" value="{{ old('traveloka_url', $item?->traveloka_url) }}" placeholder="https://www.traveloka.com/id-id/hotel/indonesia/..."><div class="f-hint">Jika diisi, tombol Traveloka akan langsung membuka halaman hotel ini di Traveloka.</div></div>
                 </div></div>
             </div>
         </div>

@@ -23,6 +23,7 @@ class Hotel extends Model
         'deskripsi',
         'fasilitas',
         'destinasi_terdekat',
+        'traveloka_url',
         'is_published',
     ];
 
@@ -37,5 +38,10 @@ class Hotel extends Model
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true);
+    }
+
+    public function travelokaLink(): string
+    {
+        return $this->traveloka_url ?: ('https://www.traveloka.com/id-id/search?q=' . urlencode($this->nama));
     }
 }

@@ -1415,6 +1415,7 @@ Upaya ini sekaligus menjadi bagian dari pengembangan pariwisata berkelanjutan de
                 'deskripsi'          => $h['deskripsi'] ?? null,
                 'fasilitas'          => $h['fasilitas'] ?? [],
                 'destinasi_terdekat' => $h['destinasi_terdekat'] ?? null,
+                'traveloka_url'      => $h['traveloka_url'] ?? null,
                 'is_published'       => true,
             ]);
         }

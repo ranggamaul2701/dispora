@@ -62,7 +62,7 @@ class DestinasiController extends Controller
                 'harga'  => $matched?->harga ?? 500000,
                 'area'   => $matched?->area ?? 'Kota Samarinda',
                 'gambar' => $matched?->gambar ? media_url($matched->gambar, 'hotel') : asset('images/hotel/hotel-mercure.jpg'),
-                'url'    => 'https://www.traveloka.com/id-id/search?q=' . urlencode(($matched?->nama ?? $namePart) . ' Samarinda'),
+                'url'    => $matched ? $matched->travelokaLink() : ('https://www.traveloka.com/id-id/search?q=' . urlencode($namePart . ' Samarinda')),
             ];
         });
 
@@ -74,7 +74,7 @@ class DestinasiController extends Controller
                 'harga'   => $h->harga,
                 'area'    => $h->area ?? 'Kota Samarinda',
                 'gambar'  => media_url($h->gambar, 'hotel'),
-                'url'     => 'https://www.traveloka.com/id-id/search?q=' . urlencode($h->nama . ' Samarinda'),
+                'url'     => $h->travelokaLink(),
             ]);
         }
 

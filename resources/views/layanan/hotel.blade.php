@@ -67,7 +67,7 @@
 
                             <div class="mt-auto pt-2 d-flex gap-2">
                                 <a target="_blank" rel="noopener"
-                                   href="https://www.traveloka.com/id-id/search?q={{ urlencode($h['nama']) }}"
+                                   href="{{ method_exists($h, 'travelokaLink') ? $h->travelokaLink() : ($h['traveloka_url'] ?? 'https://www.traveloka.com/id-id/search?q=' . urlencode($h['nama'])) }}"
                                    class="btn-accent flex-fill justify-content-center" style="background:#0194F3;font-size:.82rem;padding:9px 12px">
                                     <i class="bi bi-box-arrow-up-right me-1"></i> Traveloka
                                 </a>

@@ -106,33 +106,7 @@
                 </div>
             @endif
 
-            {{-- 4. REKOMENDASI HOTEL TERDEKAT --}}
-            @if(!empty($item->hotel_terdekat))
-                <div class="box mb-4">
-                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                        <h4 class="box-title mb-0"><i class="bi bi-building me-2"></i>Rekomendasi Hotel Terdekat</h4>
-                        <a target="_blank" rel="noopener" href="https://www.traveloka.com/id-id/search?q={{ urlencode('Hotel dekat ' . $item->nama . ' Samarinda') }}" class="btn-accent" style="background:#0194F3;padding:6px 14px;font-size:.8rem">
-                            <i class="bi bi-box-arrow-up-right me-1"></i> Cari di Traveloka
-                        </a>
-                    </div>
-                    <div class="row g-2">
-                        @foreach($item->hotel_terdekat as $h)
-                            @php $hotelName = trim(explode('(', $h)[0]); @endphp
-                            <div class="col-12 col-md-6">
-                                <a target="_blank" rel="noopener" href="https://www.traveloka.com/id-id/search?q={{ urlencode($hotelName . ' Samarinda') }}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:var(--light-bg);border:1px solid var(--border);border-radius:10px;font-size:.85rem;font-weight:600;color:var(--primary);text-decoration:none;transition:.2s">
-                                    <span style="display:flex;align-items:center;gap:10px">
-                                        <i class="bi bi-buildings-fill" style="color:#0194F3;font-size:1.05rem;flex-shrink:0"></i>
-                                        <span>{{ $h }}</span>
-                                    </span>
-                                    <span style="font-size:.73rem;color:#0194F3;font-weight:700;white-space:nowrap">Traveloka <i class="bi bi-box-arrow-up-right"></i></span>
-                                </a>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
-
-            {{-- 5. GALERI FOTO LENGKAP (JIKA LEBIH DARI 1 FOTO) --}}
+            {{-- 4. GALERI FOTO LENGKAP (JIKA LEBIH DARI 1 FOTO) --}}
             @if(count($galleryItems) > 1)
                 <div class="box mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
@@ -185,6 +159,36 @@
                     <a target="_blank" rel="noopener" href="https://wa.me/?text={{ $t }}%20{{ $u }}" class="btn-accent" style="background:#25D366"><i class="bi bi-whatsapp"></i></a>
                     <a target="_blank" rel="noopener" href="https://t.me/share/url?url={{ $u }}&text={{ $t }}" class="btn-accent" style="background:#26A5E4"><i class="bi bi-telegram"></i></a>
                 </div>
+            </div>
+
+            <div class="box mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="box-title mb-0" style="font-size:.95rem"><i class="bi bi-building me-1"></i>Hotel Terdekat</h5>
+                    <a href="{{ route('hotel.index') }}" class="small fw-bold text-decoration-none">Semua Hotel →</a>
+                </div>
+                @foreach($hotelTerdekatCards as $ht)
+                    <div class="d-flex gap-3 {{ !$loop->last ? 'pb-3 mb-3 border-bottom' : 'mb-2' }}" style="border-color:var(--border)!important">
+                        <img src="{{ $ht['gambar'] }}" alt="{{ $ht['nama'] }}" style="width:76px;height:76px;object-fit:cover;border-radius:12px;flex-shrink:0;border:1px solid var(--border)" onerror="this.src='{{ asset('images/hotel/hotel-mercure.jpg') }}'">
+                        <div class="flex-grow-1 min-w-0">
+                            <div style="font-weight:800;color:var(--primary);font-size:.86rem;line-height:1.3" class="text-truncate">{{ $ht['nama'] }}</div>
+                            <div class="small text-warning my-1" style="font-size:.74rem">
+                                @for($s = 0; $s < $ht['bintang']; $s++)<i class="bi bi-star-fill"></i>@endfor
+                                <span class="text-muted ms-1">Bintang {{ $ht['bintang'] }}</span>
+                            </div>
+                            @if($ht['meta'])
+                                <div class="text-muted mb-2" style="font-size:.75rem;line-height:1.35">{{ $ht['meta'] }}</div>
+                            @endif
+                            <div class="d-flex gap-1">
+                                <a target="_blank" rel="noopener" href="{{ $ht['url'] }}" class="btn btn-sm text-white fw-semibold" style="background:#0194F3;border-radius:8px;font-size:.72rem;padding:4px 10px">
+                                    <i class="bi bi-box-arrow-up-right me-1"></i>Traveloka
+                                </a>
+                                <a href="{{ route('kalkulator.index', ['hotel' => $ht['harga'], 'hotel_nama' => $ht['nama']]) }}" class="btn btn-sm btn-outline-primary" style="border-radius:8px;font-size:.72rem;padding:4px 8px" title="Hitung di Kalkulator">
+                                    <i class="bi bi-calculator"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
             </div>
 
             <div class="box mb-4">

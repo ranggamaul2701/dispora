@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Destinasi;
+use App\Models\Hotel;
 use App\Support\Gallery;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class DestinasiController extends Controller
 {
@@ -38,6 +40,44 @@ class DestinasiController extends Controller
             $foto = [];
         }
 
-        return view('destinasi.detail', compact('item', 'lainnya', 'foto'));
+        $allHotels = Hotel::published()->orderByDesc('bintang')->orderBy('nama')->get();
+        $hotelTerdekatCards = collect($item->hotel_terdekat ?? [])->map(function ($raw) use ($allHotels) {
+            $namePart = trim(explode('(', (string) $raw)[0]);
+            $metaPart = '';
+            if (preg_match('/\(([^)]+)\)/', (string) $raw, $m)) {
+                $metaPart = $m[1];
+            }
+            $needle = trim(str_ireplace(['hotel', 'samarinda'], '', $namePart));
+            $matched = $allHotels->first(function ($h) use ($needle, $namePart) {
+                if (stripos($h->nama, $namePart) !== false || stripos($namePart, $h->nama) !== false) {
+                    return true;
+                }
+                return $needle !== '' && stripos($h->nama, $needle) !== false;
+            });
+
+            return [
+                'nama'   => $matched?->nama ?? $namePart,
+                'meta'   => $metaPart ?: ($matched?->harga_label ?? ''),
+                'bintang'=> $matched?->bintang ?? 4,
+                'harga'  => $matched?->harga ?? 500000,
+                'area'   => $matched?->area ?? 'Kota Samarinda',
+                'gambar' => $matched?->gambar ? media_url($matched->gambar, 'hotel') : asset('images/hotel/hotel-mercure.jpg'),
+                'url'    => 'https://www.traveloka.com/id-id/search?q=' . urlencode(($matched?->nama ?? $namePart) . ' Samarinda'),
+            ];
+        });
+
+        if ($hotelTerdekatCards->isEmpty()) {
+            $hotelTerdekatCards = $allHotels->take(3)->map(fn ($h) => [
+                'nama'    => $h->nama,
+                'meta'    => $h->harga_label ?: ('Mulai Rp ' . number_format($h->harga, 0, ',', '.') . '/malam'),
+                'bintang' => $h->bintang,
+                'harga'   => $h->harga,
+                'area'    => $h->area ?? 'Kota Samarinda',
+                'gambar'  => media_url($h->gambar, 'hotel'),
+                'url'     => 'https://www.traveloka.com/id-id/search?q=' . urlencode($h->nama . ' Samarinda'),
+            ]);
+        }
+
+        return view('destinasi.detail', compact('item', 'lainnya', 'foto', 'hotelTerdekatCards'));
     }
 }

@@ -124,6 +124,7 @@ class AdminDestinasiController extends Controller
             'ulasan'                => 'nullable|integer|min:0',
             'galeri_slug'           => 'nullable|string|max:100',
             'fasilitas'             => 'nullable|string',
+            'hotel_terdekat'        => 'nullable|string',
             'foto'                  => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'foto_tambahan'         => 'nullable|array',
             'foto_tambahan.*'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
@@ -133,12 +134,16 @@ class AdminDestinasiController extends Controller
         $fas = collect(preg_split('/[,\n]+/', (string) ($v['fasilitas'] ?? '')))
             ->map(fn ($s) => trim($s))->filter()->values()->all();
 
+        $hotels = collect(preg_split('/\r?\n/', (string) ($v['hotel_terdekat'] ?? '')))
+            ->map(fn ($s) => trim($s))->filter()->values()->all();
+
         return [
             'nama' => $v['nama'], 'kategori' => $v['kategori'], 'icon' => $v['icon'] ?: 'bi-geo-alt',
             'alamat' => $v['alamat'], 'deskripsi' => $v['deskripsi'], 'tips' => $v['tips'] ?? null, 'maps' => $v['maps'] ?? null,
             'harga' => $v['harga'], 'jam' => $v['jam'], 'durasi' => $v['durasi'],
             'rating' => $v['rating'] ?? 0, 'ulasan' => $v['ulasan'] ?? 0,
             'galeri_slug' => $v['galeri_slug'] ?? null, 'fasilitas' => $fas,
+            'hotel_terdekat' => $hotels,
             'is_published' => $request->boolean('is_published'),
         ];
     }

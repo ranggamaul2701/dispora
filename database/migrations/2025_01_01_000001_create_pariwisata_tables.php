@@ -33,6 +33,7 @@ return new class extends Migration
             $table->text('maps')->nullable();
             $table->text('deskripsi');
             $table->json('fasilitas')->nullable();
+            $table->json('hotel_terdekat')->nullable();
             $table->text('tips')->nullable();
             $table->string('galeri_slug')->nullable();
             $table->boolean('is_published')->default(true);

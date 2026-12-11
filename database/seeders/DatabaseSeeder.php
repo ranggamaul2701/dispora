@@ -22,6 +22,11 @@ class DatabaseSeeder extends Seeder
   array (
     'nama' => 'Tepian Mahakam',
     'slug' => 'tepian-mahakam',
+    'hotel_terdekat' => array (
+  0 => 'Hotel Mercure Samarinda (1,1 km • Mulai Rp 680.000/malam)',
+  1 => 'Swiss-Belhotel Borneo Samarinda (1,4 km • Mulai Rp 620.000/malam)',
+  2 => 'Hotel Horison Samarinda (1,6 km • Mulai Rp 450.000/malam)',
+),
     'kategori' => 'Wisata Alam',
     'gambar' => 'images-3-hdmgzp.jpg',
     'foto_tambahan' => NULL,
@@ -49,6 +54,11 @@ class DatabaseSeeder extends Seeder
   array (
     'nama' => 'Islamic Center Samarinda',
     'slug' => 'islamic-center-samarinda',
+    'hotel_terdekat' => array (
+  0 => 'Hotel Bumi Senyiur Samarinda (2,1 km • Mulai Rp 590.000/malam)',
+  1 => 'Hotel Mercure Samarinda (2,8 km • Mulai Rp 680.000/malam)',
+  2 => 'Hotel Selyca Mulia Samarinda (3,2 km • Mulai Rp 540.000/malam)',
+),
     'kategori' => 'Wisata Religi',
     'gambar' => 'unnamed-dqnqqc.webp',
     'foto_tambahan' => 
@@ -86,6 +96,11 @@ class DatabaseSeeder extends Seeder
   array (
     'nama' => 'Buddhist centre samarinda',
     'slug' => 'buddhist-centre-samarinda',
+    'hotel_terdekat' => array (
+  0 => 'Hotel Aston Samarinda (3,5 km • Mulai Rp 600.000/malam)',
+  1 => 'Hotel Harris Samarinda (3,8 km • Mulai Rp 650.000/malam)',
+  2 => 'Hotel Midtown Xpress Samarinda (2,9 km • Mulai Rp 380.000/malam)',
+),
     'kategori' => 'Wisata Religi',
     'gambar' => 'destinasi/088fe9de-686e-4d5a-8600-c872e5280862.jpg',
     'foto_tambahan' => 
@@ -123,6 +138,11 @@ class DatabaseSeeder extends Seeder
   array (
     'nama' => 'Desa Budaya Pampang',
     'slug' => 'desa-budaya-pampang',
+    'hotel_terdekat' => array (
+  0 => 'Hotel Mesra Internasional Samarinda (16 km • Mulai Rp 420.000/malam)',
+  1 => 'Fugo Hotel Samarinda (18 km • Mulai Rp 720.000/malam)',
+  2 => 'Hotel Aston Samarinda (19 km • Mulai Rp 600.000/malam)',
+),
     'kategori' => 'Wisata Budaya',
     'gambar' => 'images-5-cxqynz.jpg',
     'foto_tambahan' => NULL,
@@ -151,6 +171,11 @@ class DatabaseSeeder extends Seeder
   array (
     'nama' => 'Kampung Tenun Samarinda',
     'slug' => 'kampung-tenun-samarinda',
+    'hotel_terdekat' => array (
+  0 => 'Hotel Harris Samarinda (2,0 km • Mulai Rp 650.000/malam)',
+  1 => 'Swiss-Belhotel Borneo Samarinda (2,7 km • Mulai Rp 620.000/malam)',
+  2 => 'Hotel Bumi Senyiur Samarinda (3,1 km • Mulai Rp 590.000/malam)',
+),
     'kategori' => 'Wisata Budaya',
     'gambar' => 'whatsapp-image-2024-02-20-at-110454-hsfkwx.jpeg',
     'foto_tambahan' => 
@@ -189,6 +214,11 @@ class DatabaseSeeder extends Seeder
   array (
     'nama' => 'Air Terjun Tanah Merah',
     'slug' => 'air-terjun-tanah-merah',
+    'hotel_terdekat' => array (
+  0 => 'Hotel Mesra Internasional Samarinda (11 km • Mulai Rp 420.000/malam)',
+  1 => 'Hotel Aston Samarinda (13 km • Mulai Rp 600.000/malam)',
+  2 => 'Hotel Midtown Xpress Samarinda (12 km • Mulai Rp 380.000/malam)',
+),
     'kategori' => 'Wisata Alam',
     'gambar' => '4-air-terjun-tanah-merah-undxyn.jpeg',
     'foto_tambahan' => 
@@ -228,6 +258,11 @@ class DatabaseSeeder extends Seeder
   array (
     'nama' => 'Mahakam Lampion Garden',
     'slug' => 'mahakam-lampion-garden',
+    'hotel_terdekat' => array (
+  0 => 'Hotel Bumi Senyiur Samarinda (1,5 km • Mulai Rp 590.000/malam)',
+  1 => 'Hotel Mercure Samarinda (1,8 km • Mulai Rp 680.000/malam)',
+  2 => 'Fugo Hotel Samarinda (2,4 km • Mulai Rp 720.000/malam)',
+),
     'kategori' => 'Wisata Kuliner',
     'gambar' => 'mahakam-lampion-garden-iz9mys.jpg',
     'foto_tambahan' => 
@@ -267,6 +302,11 @@ class DatabaseSeeder extends Seeder
   array (
     'nama' => 'Kampung Ketupat',
     'slug' => 'kampung-ketupat',
+    'hotel_terdekat' => array (
+  0 => 'Hotel Harris Samarinda (1,8 km • Mulai Rp 650.000/malam)',
+  1 => 'Swiss-Belhotel Borneo Samarinda (2,4 km • Mulai Rp 620.000/malam)',
+  2 => 'Hotel Horison Samarinda (2,6 km • Mulai Rp 450.000/malam)',
+),
     'kategori' => 'Wisata Budaya',
     'gambar' => 'images-6-2dlduq.jpg',
     'foto_tambahan' => 
@@ -309,6 +349,11 @@ class DatabaseSeeder extends Seeder
   array (
     'nama' => 'Museum Kota Samarinda',
     'slug' => 'museum-kota-samarinda',
+    'hotel_terdekat' => array (
+  0 => 'Hotel Aston Samarinda (1,1 km • Mulai Rp 600.000/malam)',
+  1 => 'Hotel Selyca Mulia Samarinda (1,3 km • Mulai Rp 540.000/malam)',
+  2 => 'Hotel Midtown Xpress Samarinda (0,9 km • Mulai Rp 380.000/malam)',
+),
     'kategori' => 'Wisata Budaya',
     'gambar' => 'images-7-ukzw8t.jpg',
     'foto_tambahan' => 
@@ -347,6 +392,11 @@ class DatabaseSeeder extends Seeder
   array (
     'nama' => 'Jungle Water World Samarinda',
     'slug' => 'jungle-water-world-samarinda',
+    'hotel_terdekat' => array (
+  0 => 'Fugo Hotel Samarinda (8,5 km • Mulai Rp 720.000/malam)',
+  1 => 'Hotel Mesra Internasional Samarinda (9,2 km • Mulai Rp 420.000/malam)',
+  2 => 'Hotel Aston Samarinda (10 km • Mulai Rp 600.000/malam)',
+),
     'kategori' => 'Wisata Air',
     'gambar' => 'images-8-7haf92.jpg',
     'foto_tambahan' => 
@@ -390,6 +440,11 @@ class DatabaseSeeder extends Seeder
   array (
     'nama' => 'Citra  Niaga Samarinda',
     'slug' => 'citra-niaga-samarinda',
+    'hotel_terdekat' => array (
+  0 => 'Swiss-Belhotel Borneo Samarinda (0,6 km • Mulai Rp 620.000/malam)',
+  1 => 'Hotel Mercure Samarinda (0,9 km • Mulai Rp 680.000/malam)',
+  2 => 'Hotel Horison Samarinda (0,8 km • Mulai Rp 450.000/malam)',
+),
     'kategori' => 'Wisata Budaya',
     'gambar' => 'destinasi/31ef3fc9-21c5-44eb-84da-b5263710fd54.jpg',
     'foto_tambahan' => 
@@ -444,6 +499,11 @@ Setelah mengalami revitalisasi, Citra Niaga kembali dikembangkan sebagai ruang p
   array (
     'nama' => 'Goa Batu Gelap',
     'slug' => 'goa-batu-gelap',
+    'hotel_terdekat' => array (
+  0 => 'Hotel Mesra Internasional Samarinda (14 km • Mulai Rp 420.000/malam)',
+  1 => 'Hotel Aston Samarinda (16 km • Mulai Rp 600.000/malam)',
+  2 => 'Hotel Selyca Mulia Samarinda (17 km • Mulai Rp 540.000/malam)',
+),
     'kategori' => 'Wisata Alam',
     'gambar' => 'destinasi/6b22d767-2a13-449b-bd1b-93179bc58603.jpg',
     'foto_tambahan' => 

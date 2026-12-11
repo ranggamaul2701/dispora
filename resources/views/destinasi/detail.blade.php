@@ -27,6 +27,31 @@
             </div>
         </div>
 
+        @if(!empty($item->hotel_terdekat))
+            <div class="box">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h4 class="box-title mb-0"><i class="bi bi-building me-2"></i>Rekomendasi Hotel Terdekat</h4>
+                    <a target="_blank" rel="noopener" href="https://www.traveloka.com/id-id/search?q={{ urlencode('Hotel dekat ' . $item->nama . ' Samarinda') }}" class="btn-accent" style="background:#0194F3;padding:6px 14px;font-size:.8rem">
+                        <i class="bi bi-box-arrow-up-right me-1"></i> Cari di Traveloka
+                    </a>
+                </div>
+                <div class="row g-2">
+                    @foreach($item->hotel_terdekat as $h)
+                        @php $hotelName = trim(explode('(', $h)[0]); @endphp
+                        <div class="col-12 col-md-6">
+                            <a target="_blank" rel="noopener" href="https://www.traveloka.com/id-id/search?q={{ urlencode($hotelName . ' Samarinda') }}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--light-bg);border:1px solid var(--border);border-radius:10px;font-size:.87rem;font-weight:600;color:var(--primary);text-decoration:none;transition:.2s">
+                                <span style="display:flex;align-items:center;gap:10px">
+                                    <i class="bi bi-buildings-fill" style="color:#0194F3;font-size:1.1rem;flex-shrink:0"></i>
+                                    <span>{{ $h }}</span>
+                                </span>
+                                <span style="font-size:.74rem;color:#0194F3;font-weight:700;white-space:nowrap">Traveloka <i class="bi bi-box-arrow-up-right"></i></span>
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
         <div class="box">
             <h4 class="box-title"><i class="bi bi-info-circle me-2"></i>Tentang Destinasi</h4>
             <p style="line-height:1.85;margin:0">{!! nl2br(e($item->deskripsi)) !!}</p>

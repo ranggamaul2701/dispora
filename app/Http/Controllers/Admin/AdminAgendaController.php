@@ -46,7 +46,7 @@ class AdminAgendaController extends Controller
 
     public function update(Request $request, Agenda $agenda)
     {
-        $data = $this->payload($request);
+        $data = $this->payload($request, $agenda);
         if ($request->hasFile('foto')) {
             delete_image($agenda->gambar, 'agenda');
             $data['gambar'] = store_image($request->file('foto'), 'agenda');
@@ -65,12 +65,17 @@ class AdminAgendaController extends Controller
         return redirect()->route('admin.agenda.index')->with('success', 'Agenda "' . $nama . '" berhasil dihapus.');
     }
 
-    private function payload(Request $request): array
+    private function payload(Request $request, ?Agenda $agenda = null): array
     {
+        $tanggalRule = 'required|date';
+        if ($agenda === null || $request->input('tanggal_mulai') !== $agenda->tanggal_mulai?->format('Y-m-d')) {
+            $tanggalRule .= '|after_or_equal:today';
+        }
+
         $v = $request->validate([
             'nama'            => 'required|string|max:255',
             'lokasi'          => 'required|string|max:255',
-            'tanggal_mulai'   => 'required|date',
+            'tanggal_mulai'   => $tanggalRule,
             'tanggal_selesai' => 'nullable|date|after_or_equal:tanggal_mulai',
             'jam_mulai'       => 'nullable|string|max:50',
             'kategori'        => 'required|string|max:100',

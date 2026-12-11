@@ -73,7 +73,6 @@ class AdminBeritaController extends Controller
             'icon'      => 'nullable|string|max:20',
             'ringkasan' => 'required|string|max:500',
             'konten'    => 'required|string',
-            'views'     => 'nullable|integer|min:0',
             'foto'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
@@ -90,7 +89,6 @@ class AdminBeritaController extends Controller
             'icon' => $v['icon'] ?: 'bi-newspaper',
             'ringkasan' => $v['ringkasan'],
             'konten' => $v['konten'],
-            'views' => $v['views'] ?? 0,
             'is_published' => $request->boolean('is_published'),
         ];
     }

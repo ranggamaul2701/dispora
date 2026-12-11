@@ -15,7 +15,7 @@ class AgendaController extends Controller
         $agenda = Agenda::published()
             ->when($kategori && $kategori !== 'Semua', fn ($w) => $w->where('kategori', $kategori))
             ->when($q !== '', fn ($w) => $w->where(fn ($x) => $x->where('nama', 'like', "%{$q}%")->orWhere('lokasi', 'like', "%{$q}%")))
-            ->orderByRaw('COALESCE(tanggal_selesai, tanggal_mulai) < date(\'now\')')
+            ->orderByRaw('COALESCE(tanggal_selesai, tanggal_mulai) < ?', [now()->toDateString()])
             ->orderBy('tanggal_mulai')
             ->paginate(9)->withQueryString();
 

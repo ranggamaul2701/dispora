@@ -13,7 +13,13 @@
                     <div class="col-md-10"><label class="f-label">Nama Agenda *</label><input class="f-input" name="nama" value="{{ old('nama', $item?->nama) }}" required></div>
                     <div class="col-md-2"><label class="f-label">Ikon</label><input class="f-input text-center" name="icon" value="{{ old('icon', $item?->icon ?? 'bi-calendar-event') }}"></div>
                     <div class="col-12"><label class="f-label">Lokasi *</label><input class="f-input" name="lokasi" value="{{ old('lokasi', $item?->lokasi) }}" required></div>
-                    <div class="col-md-4"><label class="f-label">Tanggal Mulai *</label><input type="date" class="f-input" name="tanggal_mulai" value="{{ old('tanggal_mulai', $item?->tanggal_mulai?->format('Y-m-d')) }}" required></div>
+                    <div class="col-md-4">
+                        <label class="f-label">Tanggal Mulai *</label>
+                        @php $minMulai = (!$item || !$item->tanggal_mulai || $item->tanggal_mulai->gte(today())) ? date('Y-m-d') : $item->tanggal_mulai->format('Y-m-d'); @endphp
+                        <input type="date" class="f-input @error('tanggal_mulai') is-invalid @enderror" name="tanggal_mulai" min="{{ $minMulai }}" value="{{ old('tanggal_mulai', $item?->tanggal_mulai?->format('Y-m-d')) }}" required>
+                        @error('tanggal_mulai')<div class="text-danger" style="font-size:.78rem;margin-top:4px">{{ $message }}</div>@enderror
+                        <div class="f-hint">Tidak boleh memilih tanggal yang sudah lewat.</div>
+                    </div>
                     <div class="col-md-4"><label class="f-label">Tanggal Selesai</label><input type="date" class="f-input" name="tanggal_selesai" value="{{ old('tanggal_selesai', $item?->tanggal_selesai?->format('Y-m-d')) }}"><div class="f-hint">Kosongkan jika 1 hari.</div></div>
                     <div class="col-md-4"><label class="f-label">Jam Mulai</label><input class="f-input" name="jam_mulai" value="{{ old('jam_mulai', $item?->jam_mulai ?? '08.00') }}" placeholder="08.00"></div>
                     <div class="col-12"><label class="f-label">Deskripsi *</label><textarea class="f-input" rows="6" name="deskripsi" required>{{ old('deskripsi', $item?->deskripsi) }}</textarea></div>

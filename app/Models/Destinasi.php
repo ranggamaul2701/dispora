@@ -13,14 +13,15 @@ class Destinasi extends Model
 
     protected $fillable = [
         'nama', 'slug', 'kategori', 'gambar', 'foto_tambahan', 'icon', 'rating', 'ulasan', 'harga', 'jam', 'durasi',
-        'alamat', 'maps', 'deskripsi', 'fasilitas', 'tips', 'galeri_slug', 'is_published',
+        'alamat', 'maps', 'deskripsi', 'fasilitas', 'hotel_terdekat', 'tips', 'galeri_slug', 'is_published',
     ];
 
     protected $casts = [
-        'fasilitas'     => 'array',
-        'foto_tambahan' => 'array',
-        'is_published'  => 'boolean',
-        'rating'        => 'float',
+        'fasilitas'      => 'array',
+        'hotel_terdekat' => 'array',
+        'foto_tambahan'  => 'array',
+        'is_published'   => 'boolean',
+        'rating'         => 'float',
     ];
 
     public function getGaleriFotoAttribute(): array
